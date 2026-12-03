@@ -77,7 +77,7 @@ object DocumentParser {
     private fun parsePlainOrMarkdown(fileName: String, raw: String, isMarkdown: Boolean): ParsedDocument {
         val cleanTitle = fileName.substringBeforeLast('.')
         if (!isMarkdown) {
-            val paras = raw.split(Regex("\r?\n\s*\r?\n"))
+         val paras = raw.split(Regex("\\r?\\n\\s*\\r?\\n"))
                 .map { it.trim() }
                 .filter { it.isNotEmpty() }
                 .ifEmpty { listOf(raw.trim()) }
@@ -102,7 +102,7 @@ object DocumentParser {
                 currentTitle = trimmed.trimStart('#', ' ')
             } else if (trimmed.isNotEmpty()) {
                 val cleaned = trimmed
-                    .replace(Regex("\*\*(.+?)\*\*"), "$1")
+                .replace(Regex("\\*\\*(.+?)\\*\\*"), "$1")
                     .replace(Regex("__(.+?)__"), "$1")
                     .replace(Regex("`(.+?)`"), "$1")
                 currentParas.add(cleaned)
@@ -164,7 +164,7 @@ object DocumentParser {
             val html = entries[name]?.toString(StandardCharsets.UTF_8).orEmpty()
             val footnotes = extractHtmlFootnotes(html)
             val plain = stripHtml(html)
-            val paras = plain.split(Regex("\r?\n\s*\r?\n"))
+            val paras = plain.split(Regex("\\r?\\n\\s*\\r?\\n"))
                 .map { it.trim() }
                 .filter { it.isNotEmpty() }
             if (paras.isEmpty()) null
