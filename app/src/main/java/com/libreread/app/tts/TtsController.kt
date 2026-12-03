@@ -184,7 +184,7 @@ object TtsController {
     }
 
     fun splitIntoSentences(text: String): List<String> =
-        text.split(Regex("(?<=[.!?।؟])\s+|\n+"))
+      text.split(Regex("(?<=[.!?।؟])\\s+|\\n+"))
             .map { it.trim() }
             .filter { it.isNotEmpty() }
 }
